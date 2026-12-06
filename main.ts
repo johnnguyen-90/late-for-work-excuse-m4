@@ -3,20 +3,23 @@ import { join } from "node:path";
 
 // One Line Only: The Late-for-Work Excuse Contest.
 //
-// The excuse: the robot vacuum made a break for the front door. No traffic
-// jam, no dead alarm clock — just one runaway appliance and an owner who
-// spent twenty minutes of the morning commute window herding it back home
-// like livestock. One concrete picture, one absurd escalation, delivered
-// straight-faced at the office door.
+// v2: the washing machine flooded the hallway, so the morning commute turned
+// into a rescue mission — shoes fished out one at a time, like hostages.
+// A real morning disaster, one concrete picture, and the comparison lands
+// the laugh: nobody negotiates with a flood, you just evacuate the footwear.
+// Fresh angle (no traffic, no alarm, no flat tyre), delivered straight-faced
+// at the office door. v1's runaway vacuum was the same family of joke with
+// a gentler twist; this one escalates harder and strays further from cliché.
 const LINE =
-  "Sorry I'm late — my robot vacuum escaped, and I spent twenty minutes herding it home like a tiny drunk sheep.";
+  "Sorry I'm late — the washing machine flooded the hallway, and I had to rescue my shoes one at a time like hostages.";
 
 function outputDir(): string {
   return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 }
 
 // The gate, checked before anything is written: UTF-8 text of 1 to 120
-// characters, a single line, and not only white space.
+// characters, a single line, and not only white space. The v2 line is 115
+// characters — inside the cap, one breath, setup and payoff in a single line.
 function checkLine(line: string): void {
   if (line.length < 1 || line.length > 120) {
     throw new Error(`entry must be 1-120 characters, got ${line.length}`);
